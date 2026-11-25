@@ -1482,6 +1482,95 @@ byte/file deltas and explicit lint-tool availability. Live browser/session/RLS
 validation belongs to the developer; no real submission is made and synthetic
 geometry is not live sign-off.
 
+### 6.20 Lesson reader — structured plain text, Pass 1
+
+Lesson reading alone adopts the Insight Timer **218** quotation/citation/prose
+composition. Capture 327 is a Journal options sheet, not the primary reader.
+The sermon reader, Sermons index, Home, Classes, Account and auth remain unchanged
+in this pass. No loader, Home link, authoring UI, migration, font or dependency is
+added. The only planned `#prayer-points` target is on `/sermons` in Pass 2;
+**body parsing creates no canonical IDs and has no special Prayer points rule.**
+
+The existing 720px `.page-wrap` gains the existing scoped 24px gutter through
+`:is(.settings-page, .auth-page, .lesson-page)`. The short sticky header says
+`Lesson`; Back to classes remains a real named link. Its title group renders the
+actual lesson title, a Hanken line assembled from present section label, lesson
+number, week and duration, and a static 6px cloth strip seeded by lesson ID.
+A present quotation is a semantic blockquote with its reference as citation;
+a reference without quotation remains visible on its own. There is no giant
+hero, decorative entrance, social strip, share control or empty status band.
+
+| Token | Value | Scope |
+| --- | --- | --- |
+| `--reading-header-h` | `76px` | Consolidates existing header/scroll-padding geometry without changing it |
+| `--text-scripture` | `24px` | Preserves the approved fixed scripture size; computed-font doubling is required for synthetic text resize |
+| `--sermon-cover-ratio` | `16 / 9` | Names the approved future sermon art ratio; no sermon art ships in Pass 1 |
+
+Geometry tokens are declared once in the top root block and apply to both
+themes. Existing shared `.reading-content`, `.reading-copy`, `.meta`, `.rule`
+and scripture styling retain their legacy values for the sermon consumer.
+Production Berean Serif remains static 600 normal; Hanken remains the existing
+local variable interface/body face. No production font asset changes.
+
+| Hook | Contract |
+| --- | --- |
+| `.reading-body__content` | Lesson-only centered `--measure` column; tokenized block padding, Hanken interface inheritance |
+| `.reading-body__intro`, `__band` | Centered, normal-flow title grouping; static strip clips only decorative art |
+| `.reading-title` | Sole lesson h1, Berean 600 normal, `--text-title` / 1.2, full wrapping, no synthesis |
+| `.reading-meta` | Hanken 450, `--text-ui` / 1.45, muted text, normal tracking/style, wraps |
+| `.reading-body` | Typed body flow, Hanken 400, `--text-reading` / 1.65, `--space-5` gaps |
+| `.reading-body__heading`, `__subheading` | Body h2/h3 at `--text-heading`/`--text-reading`, Berean 600 normal / 1.3; larger preceding group space |
+| `.reading-body__paragraph`, `__list`, `__list--ordered`, `__list--unordered`, `__item` | Selectable prose and semantic lists with explicit decimal/disc markers (the global reset removes defaults), meaningful newlines, bounded wrapping and tokenized list indentation/item gaps |
+| `.reading-body__scripture`, `__quote`, `__citation` | Semantic blockquote/cite, approved 24px Berean quotation using existing scripture class; Hanken reference |
+| `.reading-body__note`, `.margin-note__label`, `.margin-note__text` | Authored note with `--rail` inline rule, Hanken label/prose; not a personal saved-note claim |
+| `.reading-body__section`, `__question` | Existing `.review-section` and question vocabulary; real 44px-minimum toggles, strong boundary, named-property press/background feedback and focus |
+| `.reading-body__thought`, `__byline`, `__author`, `__thought-text` | Read-only real thought/name/time, Hanken metadata/body, full wrapping; no count, avatar, composer or empty module |
+
+`lib/reading-blocks.ts` is pure and dependency-free. `paragraphs: string[]`
+remains the storage contract; forms/actions/normalization are unchanged. Each
+block records zero-based input index/line and UTF-16 source offsets. Every source
+character—including blank separators—is accounted for once; whitespace-only
+blocks are not painted. CRLF is read as a line boundary; displayed content is not
+title-cased, deduplicated or interpreted as HTML.
+
+Recognition precedence:
+
+1. Standalone `## Heading` starts an h2; `### Subheading` is h3 after an h2,
+   otherwise it is promoted to h2. Markers require nonempty text/whitespace.
+2. `[Scripture: reference]` requires nonempty quotation lines in the same
+   blank-line-delimited input block; an incomplete marker remains literal.
+3. Explicit `- `, `* ` and `• ` runs are unordered lists. At least two sequential
+   `N. ` or `N) ` items with matching punctuation form an ordered list preserving
+   its start. Adjacent list-only input entries may join. Lone/mismatched numeric
+   markers remain prose; no numbered heading inference is added.
+4. A single ALL CAPS line becomes h2 only within eight words/80 Unicode code
+   points, with substantive content following and no terminal sentence
+   punctuation/list prefix. Unicode cased letters, including Yoruba, are used.
+5. An isolated bounded `Short label:` is h3 **only after an h2 in the same body**;
+   otherwise it is prose. Inline label/explanation text remains prose.
+6. Everything else is a literal paragraph. There is **no** legacy quoted-scripture
+   detector, Bible-book allowlist, special prayer-section recognition or body ID.
+
+The renderer is server-compatible and has no browser/action/data imports. An
+authored marginal note follows the second real prose block, otherwise the first;
+with no prose it follows the body, and with an empty body it still renders once.
+It never interrupts a list or quotation or attaches to an isolated heading.
+Questions retain `Make it yours`, native buttons and `aria-pressed`, with the quiet
+line `These marks last only for this visit.` The route keys presentation by
+lesson ID. `From the room` is rendered only when real thoughts exist and reuses
+`.review-section`; the obsolete `.share-section` hook is retired.
+
+The existing passive-listener/ref/rAF transform rail remains document-scroll
+feedback, not saved progress. Reduced motion removes question transitions; no
+new filtered surface, height animation or looping motion is introduced.
+
+Validation evidence belongs only under gitignored
+`.claude/evidence/lesson-sermons/pass-0/` and `pass-1/`. A fresh baseline contains
+432 existing protected signatures plus 144 new Classes/detail/Home/lesson/Sermons
+signatures. Only lesson records may change. Synthetic fixtures/typecheck/build
+are not developer signed-in browser, RLS, native zoom or screen-reader sign-off.
+
+
 ---
 
 ## 7. Imagery — generated cloth, not photographs
