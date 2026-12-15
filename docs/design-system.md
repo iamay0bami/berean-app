@@ -1618,8 +1618,9 @@ Each prayer shows real `text`, the display `name` obtained through the existing
 `displaysFor()`/`member_display()` path, and relative `time`. There is no heart,
 count, avatar, social proof or inferred selected state. The action is the
 explicit visible button `I’m praying` (`.btn.btn--secondary`), which calls the
-existing idempotent `confirmPrayer(id)` upsert; no new query or migration is
-introduced.
+existing `confirmPrayer(id)`: a plain insert that treats the duplicate
+primary-key conflict (SQLSTATE 23505) from a repeat tap as success; no new query
+or migration is introduced.
 
 `SermonsView` keeps keyed local state: one `.prayer-item__result` persistent
 polite/atomic `role="status"` wrapper per prayer, outside the body grid, empty
@@ -1629,8 +1630,9 @@ recorded.`, only after a successful return) or a bounded failure
 (`We could not record your prayer. Try again.`). Only the submitted row is
 disabled and `aria-busy` while pending; other rows remain available. A returned
 `{ error }` or thrown request failure restores the control and shows the bounded
-error, never success. A repeat tap is another idempotent acknowledgement, not a
-toggle and not proof of a prior stored confirmation.
+error, never success. A repeat tap is an idempotent no-op that still reports
+`Prayer recorded.`; it is not a toggle and not proof of a prior stored
+confirmation.
 
 `HomeView` wraps the already-fetched prayer card in a real
 `.home-reflection-link` link to `/sermons#prayer-points`, retaining
