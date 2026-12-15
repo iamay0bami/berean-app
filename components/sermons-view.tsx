@@ -1,65 +1,106 @@
 'use client'
 
-import { ChevronRight, Heart } from 'lucide-react'
+import { ChevronRight } from 'lucide-react'
 import Link from 'next/link'
-import { useState, useTransition } from 'react'
-import type { PrayerPoint, Sermon } from '@/lib/types'
-import { EmptyState } from '@/components/empty-state'
-import { Header, Meta } from '@/components/shared'
+import { useState } from 'react'
+import type { AppRole, PrayerPoint, Sermon } from '@/lib/types'
+import { CoverCloth } from '@/components/cover-cloth'
+import { Header } from '@/components/shared'
 import { confirmPrayer } from '@/app/actions'
 
-export default function SermonsView({ sermons, prayers }: { sermons: Sermon[]; prayers: PrayerPoint[] }) {
-  const [error, setError] = useState<string | null>(null)
-  const [pending, startTransition] = useTransition()
+const PRAYER_ERROR = 'We could not record your prayer. Try again.'
+type PrayerResult = { error?: string; ok?: boolean }
 
-  function confirm(id: string) {
-    startTransition(async () => {
+export default function SermonsView({ sermons, prayers, role }: { sermons: Sermon[]; prayers: PrayerPoint[]; role: AppRole | null }) {
+  const [pendingIds, setPendingIds] = useState<string[]>([])
+  const [results, setResults] = useState<Record<string, PrayerResult>>({})
+
+  async function recordPrayer(id: string) {
+    setPendingIds(current => [...current, id])
+    setResults(current => ({ ...current, [id]: {} }))
+    try {
       // confirmPrayer returns { error }; a dropped result here would look like the tap worked.
       const result = await confirmPrayer(id)
-      setError(result.error)
-    })
+      setResults(current => ({ ...current, [id]: result.error ? { error: PRAYER_ERROR } : { ok: true } }))
+    } catch {
+      setResults(current => ({ ...current, [id]: { error: PRAYER_ERROR } }))
+    } finally {
+      setPendingIds(current => current.filter(pending => pending !== id))
+    }
   }
 
+  const sermonEmptyCopy = role === 'admin'
+    ? 'No published sermon notes yet.'
+    : 'No sermon notes yet. Notes appear here after your church admin publishes them.'
+
   return (
-    <div className="page-wrap">
+    <div className="page-wrap sermons-page">
       <Header />
-      <main>
-        <section className="page-intro">
-          <h1>Sermons<br /><em>& prayer.</em></h1>
-          <p>Keep a word close. Return when you need it.</p>
-        </section>
+      <main className="sermons-page__main">
+        <h1 className="sermons-page__title">Sermons</h1>
 
         {sermons.length ? (
-          <section className="sermon-list">
-            {sermons.map(sermon => (
-              <Link className="sermon-card" key={sermon.id} href={`/sermons/${sermon.id}`}>
-                <div className="sermon-top"><Meta>{sermon.date}</Meta><span className="tag">{sermon.tag}</span></div>
-                <h2>{sermon.title}</h2>
-                <p>{sermon.text}</p>
-                <div className="sermon-bottom"><Meta>{sermon.speaker}</Meta><ChevronRight size={17} /></div>
-              </Link>
-            ))}
-          </section>
-        ) : <EmptyState title="No sermon notes yet" body="Sermon notes will appear here after each gathering. Check back soon." />}
-
-        {prayers.length > 0 && (
-          <section className="section-block prayer-list">
-            <div className="section-heading"><h2>Prayer points</h2></div>
-            {error && <p className="field-message error" role="alert">{error}</p>}
-            {prayers.map(prayer => (
-              <div className="prayer-item" key={prayer.id}>
-                <div className="avatar brick-avatar">{prayer.initials}</div>
-                <div>
-                  <strong>{prayer.name} <Meta>{prayer.time}</Meta></strong>
-                  <p>{prayer.text}</p>
-                  <button className="insight-actions" disabled={pending} onClick={() => confirm(prayer.id)}>
-                    <Heart size={15} /> {prayer.hearts} people are praying
-                  </button>
-                </div>
-              </div>
-            ))}
-          </section>
+          <ul className="sermon-list">
+            {sermons.map(sermon => {
+              const meta = [sermon.date, sermon.speaker].filter(part => part.trim()).join(' · ')
+              return (
+                <li className="sermon-list__item" key={sermon.id}>
+                  <Link className="sermon-card card card--borderless" href={`/sermons/${sermon.id}`}>
+                    <span className="sermon-card__art" aria-hidden="true"><CoverCloth seed={sermon.id} variant="plate" /></span>
+                    <span className="sermon-card__body">
+                      {meta && <span className="sermon-card__meta">{meta}</span>}
+                      {sermon.tag.trim() && <span className="sermon-card__tag">{sermon.tag}</span>}
+                      <h2 className="sermon-card__title">{sermon.title}</h2>
+                      {sermon.text.trim() && <span className="sermon-card__summary">{sermon.text}</span>}
+                      <span className="sermon-card__cue">Read note <ChevronRight size={18} strokeWidth={1.8} aria-hidden="true" /></span>
+                    </span>
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
+        ) : (
+          <p className="sermons-page__note">{sermonEmptyCopy}</p>
         )}
+
+        <section className="sermons-page__prayers" id="prayer-points" aria-labelledby="prayer-points-title">
+          <h2 className="sermons-page__section-title" id="prayer-points-title">Prayer points</h2>
+          {prayers.length ? (
+            <ul className="prayer-list">
+              {prayers.map(prayer => {
+                const pending = pendingIds.includes(prayer.id)
+                const result = results[prayer.id]
+                const status = pending ? 'Recording your prayer…' : result?.error ?? (result?.ok ? 'Prayer recorded.' : null)
+                return (
+                  <li className="prayer-item" key={prayer.id}>
+                    <div className="prayer-item__body">
+                      <p className="prayer-item__byline">
+                        <span className="prayer-item__author">{prayer.name}</span>
+                        <span className="prayer-item__time">{prayer.time}</span>
+                      </p>
+                      <p className="prayer-item__text" id={`prayer-${prayer.id}-text`}>{prayer.text}</p>
+                      <button
+                        className="btn btn--secondary prayer-item__action"
+                        type="button"
+                        disabled={pending}
+                        aria-busy={pending || undefined}
+                        aria-describedby={`prayer-${prayer.id}-text`}
+                        onClick={() => recordPrayer(prayer.id)}
+                      >
+                        {pending ? 'Recording…' : 'I’m praying'}
+                      </button>
+                    </div>
+                    <div className="prayer-item__result" role="status" aria-live="polite" aria-atomic="true">
+                      {status && <p className={`prayer-item__status${result?.error ? ' error' : ''}`}>{status}</p>}
+                    </div>
+                  </li>
+                )
+              })}
+            </ul>
+          ) : (
+            <p className="sermons-page__note">No published prayer points yet.</p>
+          )}
+        </section>
       </main>
     </div>
   )

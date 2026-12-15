@@ -57,9 +57,16 @@ export function parseReadingBlocks(paragraphs: string[]): ReadingBlock[] {
     const next = lines.slice(index + 1).find(line => line.text.trim())?.text.trim()
     return Boolean(next && !explicitHeading(next) && !caps(next) && !label(next))
   }
+  function startsIsolatedBlock(index: number) {
+    const current = lines[index]
+    if (current.source.line === 0) return true
+    const previous = lines[index - 1]
+    return previous?.source.index === current.source.index && !previous.text.trim()
+  }
   function heading(index: number): 'heading' | 'subheading' | undefined {
     const text = lines[index].text.trim(), explicit = explicitHeading(text)
     if (explicit) return explicit[1] === '##' || !hasHeading ? 'heading' : 'subheading'
+    if (!startsIsolatedBlock(index)) return undefined
     if (caps(text) && followsContent(index)) return 'heading'
     if (hasHeading && label(text)) return 'subheading'
   }
@@ -84,7 +91,12 @@ export function parseReadingBlocks(paragraphs: string[]): ReadingBlock[] {
     return numbered && end - index < 2 ? index : end
   }
   function structural(index: number) {
-    return heading(index) || quoteEnd(index) > index + 1 || unordered(lines[index].text) || listEnd(index, true) > index
+    // Explicit headings remain standalone anywhere. Every other structure begins
+    // only at an entry boundary or directly after a blank line, so prose that
+    // happens to contain CAPS, labels or list-like lines stays one paragraph.
+    if (explicitHeading(lines[index].text)) return true
+    return startsIsolatedBlock(index)
+      && (heading(index) || quoteEnd(index) > index + 1 || unordered(lines[index].text) || listEnd(index, true) > index)
   }
 
   for (let index = 0; index < lines.length;) {

@@ -166,10 +166,11 @@ export default function HomeView({
                 <div className="section-heading home-section__heading">
                   <h2 className="card__title" id="home-prayer-title">Prayer corner</h2>
                 </div>
-                <div className="home-prayer card card--borderless">
+                <Link className="home-reflection-link home-prayer card card--borderless" href="/sermons#prayer-points">
                   <p className="home-prayer__text">“{prayer.text}”</p>
                   <p className="home-prayer__meta">— {prayer.name} · {prayer.time}</p>
-                </div>
+                  <span className="home-link-cue">Read prayer points <ChevronRight size={18} strokeWidth={1.8} aria-hidden="true" /></span>
+                </Link>
               </section>
             )}
           </div>
