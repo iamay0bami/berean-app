@@ -1482,6 +1482,239 @@ byte/file deltas and explicit lint-tool availability. Live browser/session/RLS
 validation belongs to the developer; no real submission is made and synthetic
 geometry is not live sign-off.
 
+### 6.20 Lesson reader — structured plain text, Pass 1
+
+Lesson reading alone adopts the Insight Timer **218** quotation/citation/prose
+composition. Capture 327 is a Journal options sheet, not the primary reader.
+The sermon reader, Sermons index, Home, Classes, Account and auth remain unchanged
+in this pass. No loader, Home link, authoring UI, migration, font or dependency is
+added. The only planned `#prayer-points` target is on `/sermons` in Pass 2;
+**body parsing creates no canonical IDs and has no special Prayer points rule.**
+
+The existing 720px `.page-wrap` gains the existing scoped 24px gutter through
+`:is(.settings-page, .auth-page, .lesson-page)`. The short sticky header says
+`Lesson`; Back to classes remains a real named link. Its title group renders the
+actual lesson title, a Hanken line assembled from present section label, lesson
+number, week and duration, and a static 6px cloth strip seeded by lesson ID.
+A present quotation is a semantic blockquote with its reference as citation;
+a reference without quotation remains visible on its own. There is no giant
+hero, decorative entrance, social strip, share control or empty status band.
+
+| Token | Value | Scope |
+| --- | --- | --- |
+| `--reading-header-h` | `76px` | Consolidates existing header/scroll-padding geometry without changing it |
+| `--text-scripture` | `24px` | Preserves the approved fixed scripture size; computed-font doubling is required for synthetic text resize |
+| `--sermon-cover-ratio` | `16 / 9` | Names the approved future sermon art ratio; no sermon art ships in Pass 1 |
+
+Geometry tokens are declared once in the top root block and apply to both
+themes. Existing shared `.reading-content`, `.reading-copy`, `.meta`, `.rule`
+and scripture styling retain their legacy values for the sermon consumer.
+Production Berean Serif remains static 600 normal; Hanken remains the existing
+local variable interface/body face. No production font asset changes.
+
+| Hook | Contract |
+| --- | --- |
+| `.reading-body__content` | Lesson-only centered `--measure` column; tokenized block padding, Hanken interface inheritance |
+| `.reading-body__intro`, `__band` | Centered, normal-flow title grouping; static strip clips only decorative art |
+| `.reading-title` | Sole lesson h1, Berean 600 normal, `--text-title` / 1.2, full wrapping, no synthesis |
+| `.reading-meta` | Hanken 450, `--text-ui` / 1.45, muted text, normal tracking/style, wraps |
+| `.reading-body` | Typed body flow, Hanken 400, `--text-reading` / 1.65, `--space-5` gaps |
+| `.reading-body__heading`, `__subheading` | Body h2/h3 at `--text-heading`/`--text-reading`, Berean 600 normal / 1.3; larger preceding group space |
+| `.reading-body__paragraph`, `__list`, `__list--ordered`, `__list--unordered`, `__item` | Selectable prose and semantic lists with explicit decimal/disc markers (the global reset removes defaults), meaningful newlines, bounded wrapping and tokenized list indentation/item gaps |
+| `.reading-body__scripture`, `__quote`, `__citation` | Semantic blockquote/cite, approved 24px Berean quotation using existing scripture class; Hanken reference |
+| `.reading-body__note`, `.margin-note__label`, `.margin-note__text` | Authored note with `--rail` inline rule, Hanken label/prose; not a personal saved-note claim |
+| `.reading-body__section`, `__question` | Existing `.review-section` and question vocabulary; real 44px-minimum toggles, strong boundary, named-property press/background feedback and focus |
+| `.reading-body__thought`, `__byline`, `__author`, `__thought-text` | Read-only real thought/name/time, Hanken metadata/body, full wrapping; no count, avatar, composer or empty module |
+
+`lib/reading-blocks.ts` is pure and dependency-free. `paragraphs: string[]`
+remains the storage contract; forms/actions/normalization are unchanged. Each
+block records zero-based input index/line and UTF-16 source offsets. Every source
+character—including blank separators—is accounted for once; whitespace-only
+blocks are not painted. CRLF is read as a line boundary; displayed content is not
+title-cased, deduplicated or interpreted as HTML.
+
+Recognition precedence:
+
+1. Standalone `## Heading` starts an h2; `### Subheading` is h3 after an h2,
+   otherwise it is promoted to h2. Markers require nonempty text/whitespace.
+2. `[Scripture: reference]` requires nonempty quotation lines in the same
+   blank-line-delimited input block; an incomplete marker remains literal.
+3. Explicit `- `, `* ` and `• ` runs are unordered lists. At least two sequential
+   `N. ` or `N) ` items with matching punctuation form an ordered list preserving
+   its start. Adjacent list-only input entries may join. Lone/mismatched numeric
+   markers remain prose; no numbered heading inference is added.
+4. A single ALL CAPS line becomes h2 only within eight words/80 Unicode code
+   points, with substantive content following and no terminal sentence
+   punctuation/list prefix. Unicode cased letters, including Yoruba, are used.
+   This legacy inference runs only on the first line of an input entry or a line
+   directly following a blank line; mid-entry CAPS stays in its paragraph.
+5. An isolated bounded `Short label:` is h3 **only after an h2 in the same body**
+   and only at the same entry/after-blank isolation boundary; otherwise it is
+   prose. Mid-entry and inline label/explanation text remains prose. Explicit
+   `##`/`###` markers remain standalone wherever their line appears.
+6. Everything else is a literal paragraph. There is **no** legacy quoted-scripture
+   detector, Bible-book allowlist, special prayer-section recognition or body ID.
+
+The renderer is server-compatible and has no browser/action/data imports. An
+authored marginal note follows the second real prose block, otherwise the first;
+with no prose it follows the body, and with an empty body it still renders once.
+It never interrupts a list or quotation or attaches to an isolated heading.
+Questions retain `Make it yours`, native buttons and `aria-pressed`, with the quiet
+line `These marks last only for this visit.` The route keys presentation by
+lesson ID. `From the room` is rendered only when real thoughts exist and reuses
+`.review-section`; the obsolete `.share-section` hook is retired.
+
+The existing passive-listener/ref/rAF transform rail remains document-scroll
+feedback, not saved progress. Reduced motion removes question transitions; no
+new filtered surface, height animation or looping motion is introduced.
+
+Validation evidence belongs only under gitignored
+`.claude/evidence/lesson-sermons/pass-0/` and `pass-1/`. A fresh baseline contains
+432 existing protected signatures plus 144 new Classes/detail/Home/lesson/Sermons
+signatures. Only lesson records may change. Synthetic fixtures/typecheck/build
+are not developer signed-in browser, RLS, native zoom or screen-reader sign-off.
+
+
+### 6.21 Sermons index, prayer points and Home's prayer destination
+
+The Sermons index is now a 720px `.sermons-page` column with the same 24px
+gutters as Settings/Auth/Lesson. Its sole h1 is `Sermons`; the former decorative
+`Sermons / & prayer.` emphasis and intro filler are removed. The surface follows
+the reading reference's quiet dated-note rhythm, not its social or audio chrome.
+The sermon detail route, Classes, class detail, Account, auth, Profile and
+Settings are unchanged in this pass. No loader, authoring UI, migration, RLS
+surface, dependency, font, image or filtered surface is added.
+
+**Sermon cards.** `.sermon-list` is a semantic single-column `ul` of whole-card
+links. Each `.sermon-card` reuses `.card.card--borderless` inside the widened
+borderless `:is()` scope. `.sermon-card__art` is a contained static 16:9
+`CoverCloth` plate seeded by `sermons.id`, using the new `--sermon-cover-ratio`
+token. Only that decorative layer is aria-hidden and clipped. The metadata line
+joins present `date` and `speaker` with ` · ` and omits blanks; `tag`, when
+present, is a separate quiet Hanken label, never clay/destructive styling.
+`.sermon-card__title` is the card h2 in Berean Serif 600 normal at
+`--text-heading`/1.25. `.sermon-card__summary` is Hanken body text clamped to two
+lines; the full summary remains on detail. The real link keeps an explicit
+`Read note` cue, focus ring and pressed/hover background; there is no fabricated
+folio, audio control, bookmark, share or count.
+
+**Empty copy.** The whole-list empty state is `.sermons-page__note`, a quiet
+paragraph separated from the h1 by `--space-5`, with no repeated heading, action
+or link to an unbuilt editor. The
+route reads `getCurrentRole()` concurrently with the sermon and prayer readers
+solely to select copy. Members and leaders see `No sermon notes yet. Notes appear
+here after your church admin publishes them.`; admins see `No published sermon
+notes yet.` Role is never a permission test.
+
+**Prayer points.** `.sermons-page__prayers` is the only canonical
+`id="prayer-points"` destination. It always renders, including when empty, and
+uses `scroll-margin-block-start: var(--space-4)` with
+`scroll-margin-block-end: var(--space-5)`; global scroll padding already clears
+the 76px chrome and the floating nav, and the header height is not added twice.
+When no published prayer exists it shows the quiet sentence `No published prayer
+points yet.`
+
+Each prayer shows real `text`, the display `name` obtained through the existing
+`displaysFor()`/`member_display()` path, and relative `time`. There is no heart,
+count, avatar, social proof or inferred selected state. The action is the
+explicit visible button `I’m praying` (`.btn.btn--secondary`), which calls the
+existing `confirmPrayer(id)`: a plain insert that treats the duplicate
+primary-key conflict (SQLSTATE 23505) from a repeat tap as success; no new query
+or migration is introduced.
+
+`SermonsView` keeps keyed local state: one `.prayer-item__result` persistent
+polite/atomic `role="status"` wrapper per prayer, outside the body grid, empty
+and zero-height with no margin while idle. `.prayer-item__status` mounts only
+when there is text: pending (`Recording your prayer…`), success (`Prayer
+recorded.`, only after a successful return) or a bounded failure
+(`We could not record your prayer. Try again.`). Only the submitted row is
+disabled and `aria-busy` while pending; other rows remain available. A returned
+`{ error }` or thrown request failure restores the control and shows the bounded
+error, never success. A repeat tap is an idempotent no-op that still reports
+`Prayer recorded.`; it is not a toggle and not proof of a prior stored
+confirmation.
+
+`HomeView` wraps the already-fetched prayer card in a real
+`.home-reflection-link` link to `/sermons#prayer-points`, retaining
+`.home-prayer` content and adding the truthful `.home-link-cue` text `Read prayer
+points`. It uses a plain fragment href with no `scroll={false}` and no custom
+scroll handler. The link exists only when a published prayer was actually
+fetched; Home still never calls `getLesson()`, adds no count and changes no
+other module or loader.
+
+**CSS and retired hooks.** The existing 24px gutter, borderless-card and
+large-title `:is()` hooks are widened in place at unchanged specificity for
+`.sermons-page`; only the index title uses the 44px display role. New hooks are
+`.sermons-page__main`, `__note`, `__prayers`, `__section-title`;
+`.sermon-list`, `__item`, `.sermon-card__art`, `__body`, `__meta`, `__tag`,
+`__title`, `__summary`, `__cue`; and `.prayer-item__body`, `__byline`,
+`__author`, `__time`, `__text`, `__action`, `__result`, `__status`. Legacy
+`.sermon-card` element rules, `.sermon-top`, `.sermon-bottom`, `.tag`,
+`.prayer-list` padding, prayer element selectors, `.insight-actions` and
+`.brick-avatar` are retired only after grep proved no remaining consumer. The
+still-shared `.insight`/`.feed-item`/avatar rules remain, and the sermon detail's
+legacy reading styles are untouched. No raw targeted colours/lengths, forbidden
+custom-property syntax, duplicate declaration, bare component element selector
+or new filtered surface is introduced.
+
+**Lesson isolation (Pass 1b).** The lesson parser's legacy ALL CAPS and
+`Short label:` inference runs only at an input entry's first line or directly
+after a blank line; mid-entry lines stay in their paragraph. Explicit `##`/`###`
+markers remain standalone anywhere. The lesson quotation now sets
+`max-inline-size: none`; the unused `.share-section` and `.section-note` hooks are
+gone. All lesson, Sermons-index and populated-Home records are the only allowed
+signature changes; sermon detail and every other protected screen remain
+identical.
+
+Validation evidence is synthetic and lives only under the gitignored
+`.claude/evidence/lesson-sermons/pass-1b/` and `pass-2/`. Typecheck, build,
+synthetic fixtures and the 576-signature comparison do not close the developer's
+signed-in browser, real prayer acknowledgement, RLS, native zoom or
+screen-reader gates.
+
+### 6.22 Sermon detail reader and Pass 2b fixes
+
+The sermon reader reuses the lesson reading shell: the wrapper is
+`.page-wrap.sermons-page.sermon-reading`, the sticky `ReadingHeader` carries the
+real “Back to sermons” link and the short title “Sermon note”, and the measure
+column is `.reading-body__content`. Inside `.reading-body__intro` a contained
+16:9 `.reading-body__plate` renders `CoverCloth` seeded by `sermon.id` at
+`--sermon-cover-ratio`, followed by `.reading-title` and one `.reading-meta`
+line joining detail date, speaker and tag while omitting blanks. The summary is
+a plain Hanken `.reading-body__summary` paragraph and is never routed through
+`ScriptureQuote`. Body paragraphs and the “A thought to carry” note come from
+the shared `ReadingBody`; the closing renders exactly once as a distinct final
+`.reading-body__closing` paragraph. There is no rail, thoughts, bookmarks,
+counts or recommendations, and `sermon.id` keys the presentation.
+
+New hooks are `.reading-body__plate`, `.reading-body__summary` and
+`.reading-body__closing`. The page reuses the existing `.page-wrap` 24px gutter
+and the `.sermons-page` borderless/large-title scope; no new card surface is
+introduced.
+
+**Date fix.** `sermons.date` is date-only. `formatSermonDates()`
+(`lib/sermon-date.ts`) parses it at UTC midnight and formats it with a UTC
+`Intl.DateTimeFormat`, so the stored day cannot shift with the rendering host's
+timezone. An author-supplied `detail_date` still wins, and an invalid or
+missing date becomes empty metadata instead of a render crash.
+
+**Retired after grep.** `.reading-content` and `.reading-content > h1`,
+`.reading-copy` and its `p` rules, the `.reading-deck` base and
+`.reading-deck--summary` (`.reading-deck--scripture` remains for
+`ScriptureQuote` and Home’s verse), the legacy `.margin-note` block and its `p`
+rule (`.margin-note__label`/`__text` remain inside `ReadingBody`), `.rule` with
+the now-unused `Rule` component, and `.lesson-meta`, which had no consumer.
+
+**Pass 2b.** Sermon cards use `div` for `.sermon-card__art` and
+`.sermon-card__body` so the card `h2` sits in valid HTML with no visual change.
+The prayer button keeps keyboard focus while pending: it uses `aria-disabled`
+and an early return in the click handler instead of `disabled`, with
+`aria-busy` retained. There is no prayer-specific disabled rule: the shared
+`.btn:disabled, .btn[aria-disabled='true']` rule supplies the dimmed look, and
+`.btn:active` / `.btn--secondary:hover` exclude `aria-disabled` so no press
+scale or hover response appears. The closing paragraph uses the body-paragraph
+type (Hanken 400 at `--text-reading`, 1.65 leading).
+
 ---
 
 ## 7. Imagery — generated cloth, not photographs

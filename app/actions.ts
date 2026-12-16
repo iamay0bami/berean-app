@@ -234,8 +234,11 @@ export async function createPrayerPoint(text: string): Promise<{ error: string |
 export async function confirmPrayer(prayerPointId: string): Promise<{ error: string | null }> {
   try {
     const { supabase, user } = await userClient()
-    const { error } = await supabase.from('prayer_confirmations').upsert({ prayer_point_id: prayerPointId, user_id: user.id })
-    if (error) return { error: error.message }
+    // A plain insert, not an upsert: `ON CONFLICT DO UPDATE` would need an UPDATE
+    // policy, and prayer_confirmations deliberately has only SELECT/INSERT/DELETE.
+    // A repeat tap hits the composite primary key (23505) and is a no-op success.
+    const { error } = await supabase.from('prayer_confirmations').insert({ prayer_point_id: prayerPointId, user_id: user.id })
+    if (error && error.code !== '23505') return { error: error.message }
     revalidatePath('/sermons')
     return { error: null }
   } catch (cause) {

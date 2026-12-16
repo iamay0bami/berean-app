@@ -7,5 +7,5 @@ export default async function LessonPage({ params }: { params: Promise<{ lessonI
   const { lessonId } = await params
   const lesson = await getLesson(lessonId)
   if (!lesson) notFound()
-  return <AppShell><LessonReading lesson={lesson} /></AppShell>
+  return <AppShell><LessonReading key={lesson.id} lesson={lesson} /></AppShell>
 }

@@ -100,6 +100,9 @@
   --ease-nav: cubic-bezier(0.22, 1.12, 0.36, 1);
 
   /* Chrome */
+  --reading-header-h: 76px;
+  --text-scripture: 24px;
+  --sermon-cover-ratio: 16 / 9;
   --nav-base-h: 64px;
   --nav-h: calc(var(--nav-base-h) + var(--space-4) + env(safe-area-inset-bottom, 0px));
   --nav-max: 560px;
@@ -243,7 +246,7 @@
 
 @theme inline { --color-background: var(--background); --color-foreground: var(--foreground); --font-sans: var(--font-interface), sans-serif; --color-border: var(--line); --color-primary: var(--ink); --color-primary-foreground: var(--paper); }
 * { box-sizing: border-box; border-color: var(--line); }
-html { background: var(--background); scroll-behavior: smooth; scroll-padding-block: 76px calc(var(--nav-h) + var(--space-5)); }
+html { background: var(--background); scroll-behavior: smooth; scroll-padding-block: var(--reading-header-h) calc(var(--nav-h) + var(--space-5)); }
 /* One frame of transition suppression while the theme repaints. ThemeToggle
    removes the class on the second rAF, after the new colours have painted. */
 .theme-switching, .theme-switching * { transition: none !important; }
@@ -252,16 +255,16 @@ button { color: inherit; font: inherit; cursor: pointer; }
 .app-shell { min-height: 100vh; min-height: 100dvh; padding-bottom: calc(var(--nav-h) + var(--space-5)); }
 .app-shell--nav-hidden { padding-bottom: 0; }
 .page-wrap { max-width: 720px; margin: 0 auto; padding: 0 24px; }
-.topbar, .reading-header { height: 76px; display: flex; align-items: center; justify-content: space-between; }
+.topbar, .reading-header { height: var(--reading-header-h); display: flex; align-items: center; justify-content: space-between; }
 .brand-mark { display: flex; align-items: center; gap: 9px; }.brand-glyph { display: grid; place-items: center; width: 27px; height: 27px; border: 1.5px solid var(--ink); border-radius: 50%; font: 600 15px var(--font-serif); }.brand-name { font: 600 18px var(--font-serif); letter-spacing: -.01em; }
 .icon-button { display: grid; place-items: center; inline-size: 44px; block-size: 44px; flex: 0 0 auto; border: 0; background: transparent; padding: 0; border-radius: 50%; color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }.icon-button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }@media (hover: hover) { .icon-button:hover { background: var(--bg-sunken); } }
 .meta { display: inline-block; color: var(--muted); font: 600 10px/1.3 var(--font-sans); letter-spacing: .11em; }
 h1,h2,p { margin: 0; } h1,h2 { font-family: var(--font-serif); font-weight: 600; font-style: normal; font-synthesis-weight: none; font-synthesis-style: none; text-wrap: balance; } h1 { font-size: clamp(44px, 9vw, 70px); line-height: 1.05; letter-spacing: -.02em; } h2 { font-size: 23px; line-height: 1.15; letter-spacing: -.01em; } em { color: var(--accent-text); font-style: normal; }
 .page-intro p { color: var(--muted); max-width: 410px; font-size: 16px; line-height: 1.55; }
-.paper-card { background: var(--paper); border: 1px solid var(--line); box-shadow: 0 3px 0 var(--line); }.section-heading, .sermon-top, .sermon-bottom, .lesson-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; }.lesson-info { flex: 1; }.text-action { display: inline-flex; gap: 6px; align-items: center; border: 0; background: none; color: var(--ink); font-weight: 650; padding: 0; }.rotate-180 { transform: rotate(180deg); }.section-block { padding: 40px 0 0; }.section-heading { align-items: baseline; margin-bottom: 17px; }.section-heading h2 { font-size: 22px; line-height: 1.2; }
-.page-intro { padding: 43px 0 31px; }.page-intro h1 { margin: 14px 0 16px; }.lesson-list { border-top: 1px solid var(--line); }.lesson-item { width: 100%; display: flex; align-items: center; gap: 18px; text-align: left; background: transparent; border: 0; border-bottom: 1px solid var(--line); padding: 24px 4px; }.lesson-index { align-self: flex-start; display: grid; gap: 9px; min-width: 57px; }.lesson-item .lesson-info h2 { font-size: 23px; line-height: 1.15; }.lesson-item .lesson-info p { font-size: 13px; max-width: 350px; }.lesson-meta { justify-content: flex-start; margin-top: 12px; }
+.paper-card { background: var(--paper); border: 1px solid var(--line); box-shadow: 0 3px 0 var(--line); }.section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }.lesson-info { flex: 1; }.text-action { display: inline-flex; gap: 6px; align-items: center; border: 0; background: none; color: var(--ink); font-weight: 650; padding: 0; }.rotate-180 { transform: rotate(180deg); }.section-block { padding: 40px 0 0; }.section-heading { align-items: baseline; margin-bottom: 17px; }.section-heading h2 { font-size: 22px; line-height: 1.2; }
+.page-intro { padding: 43px 0 31px; }.page-intro h1 { margin: 14px 0 16px; }.lesson-list { border-top: 1px solid var(--line); }.lesson-item { width: 100%; display: flex; align-items: center; gap: 18px; text-align: left; background: transparent; border: 0; border-bottom: 1px solid var(--line); padding: 24px 4px; }.lesson-index { align-self: flex-start; display: grid; gap: 9px; min-width: 57px; }.lesson-item .lesson-info h2 { font-size: 23px; line-height: 1.15; }.lesson-item .lesson-info p { font-size: 13px; max-width: 350px; }
 .class-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }.class-item { padding: 20px 4px; border-bottom: 1px solid var(--line); }.class-item h2 { font-size: 22px; line-height: 1.2; }.class-item p { color: var(--muted); font: 400 15px/1.5 var(--font-sans); margin-top: 7px; max-width: 520px; }
-.reading-header { position: sticky; top: 0; background: var(--glass-solid); border-block-end: var(--glass-border); z-index: 2; }.reading-header .meta { margin: 0 auto; }.reading-content { max-width: 610px; padding: 55px 0 70px; }.reading-content > h1 { margin: 18px 0 26px; font-size: 30px; line-height: 1.08; }.reading-deck { max-width: 520px; margin-bottom: 14px; }.reading-deck--scripture { font: 600 24px/1.3 var(--font-serif); font-synthesis-weight: none; font-synthesis-style: none; }.reading-deck--summary { font: 400 19px/1.55 var(--font-sans); }.rule { height: 1px; background: var(--ink); opacity: .55; margin: 43px 0 38px; }.reading-copy { max-width: 530px; font: 400 18px/1.65 var(--font-sans); }.reading-copy p { text-wrap: pretty; }.reading-copy p + p { margin-top: 24px; }.margin-note { display: flex; gap: 15px; margin: 33px 0; padding: 17px 0 17px 18px; border-inline-start: var(--accent-rule) solid var(--accent); font-family: var(--font-sans); }.margin-note p { font: 400 19px/1.5 var(--font-sans); margin-top: 7px; }.reading-rail { position: fixed; inset-block-start: 0; inset-inline-end: var(--space-3); inline-size: 4px; block-size: var(--rail-h); background: var(--rail); transform-origin: top; transform: scaleY(var(--progress, 0)); z-index: 3; }.review-section, .share-section { margin-top: 64px; }.review-question { width: 100%; background: transparent; border: 0; border-top: 1px solid var(--line); padding: 17px 0; display: flex; align-items: center; gap: 13px; text-align: left; }.review-question__mark { width: 25px; height: 25px; border: 1px solid var(--accent-text); color: var(--accent-text); display: grid; place-items: center; border-radius: 50%; font: 11px var(--font-sans); }.review-question__text { flex: 1; }.review-question.answered .review-question__mark { background: var(--accent); color: var(--text-on-accent); }.section-note { color: var(--muted); margin: -8px 0 22px; }.insight, .prayer-item, .feed-item { display: flex; gap: 13px; padding: 17px 0; border-top: 1px solid var(--line); }.avatar { width: 35px; height: 35px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 50%; background: #d8bd82; color: var(--ink-900); font: 11px var(--font-sans); }.insight > div:last-child, .prayer-item > div:last-child, .feed-item > div:last-child { flex: 1; }.insight strong, .prayer-item strong, .feed-item strong { font-size: 13px; }.insight p, .prayer-item p, .feed-item p { font: 400 16px/1.5 var(--font-sans); margin-top: 8px; }.insight-actions { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 11px; margin-top: 12px; }.sermon-card { width: 100%; text-align: left; background: transparent; border: 0; border-bottom: 1px solid var(--line); padding: 25px 0; }.tag { color: var(--brick); font: 9px var(--font-sans); letter-spacing: .1em; }.sermon-card h2 { margin: 14px 0 9px; font-size: 30px; line-height: 1.08; letter-spacing: -.02em; }.sermon-card p { color: var(--muted); font: 400 16px/1.5 var(--font-sans); max-width: 520px; }.sermon-bottom { justify-content: space-between; margin-top: 22px; }.prayer-list { padding-top: 34px; }.discussion-prompt { background: var(--bg-raised); color: var(--text); border: 1px solid var(--line); padding: 25px; margin-top: 3px; }.discussion-prompt .meta { color: var(--text-muted); }.discussion-prompt h2 { font-size: 32px; line-height: 1.08; margin: 17px 0 25px; letter-spacing: -.02em; }.discussion-feed { padding-top: 37px; }.brick-avatar { background: #d8a49b; }.sage-avatar { background: #c3d0bc; }.gold-avatar { background: #d8bd82; }.outline-button { width: 100%; min-block-size: 44px; padding: 12px; background: transparent; border: 1px solid var(--text); border-radius: var(--radius-sm); font-weight: 700; }.outline-button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }.danger-button { width: 100%; min-block-size: 44px; padding: 12px; background: transparent; border: 1px solid var(--danger); border-radius: var(--radius-sm); color: var(--danger); font-weight: 700; }.danger-button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.reading-header { position: sticky; top: 0; background: var(--glass-solid); border-block-end: var(--glass-border); z-index: 2; }.reading-header .meta { margin: 0 auto; }.reading-deck--scripture { font: 600 24px/1.3 var(--font-serif); font-synthesis-weight: none; font-synthesis-style: none; }.reading-rail { position: fixed; inset-block-start: 0; inset-inline-end: var(--space-3); inline-size: 4px; block-size: var(--rail-h); background: var(--rail); transform-origin: top; transform: scaleY(var(--progress, 0)); z-index: 3; }.review-section { margin-top: 64px; }.review-question { width: 100%; background: transparent; border: 0; border-top: 1px solid var(--line); padding: 17px 0; display: flex; align-items: center; gap: 13px; text-align: left; }.review-question__mark { width: 25px; height: 25px; border: 1px solid var(--accent-text); color: var(--accent-text); display: grid; place-items: center; border-radius: 50%; font: 11px var(--font-sans); }.review-question__text { flex: 1; }.review-question.answered .review-question__mark { background: var(--accent); color: var(--text-on-accent); }.insight, .feed-item { display: flex; gap: 13px; padding: 17px 0; border-top: 1px solid var(--line); }.avatar { width: 35px; height: 35px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 50%; background: #d8bd82; color: var(--ink-900); font: 11px var(--font-sans); }.insight > div:last-child, .feed-item > div:last-child { flex: 1; }.insight strong, .feed-item strong { font-size: 13px; }.insight p, .feed-item p { font: 400 16px/1.5 var(--font-sans); margin-top: 8px; }.discussion-prompt { background: var(--bg-raised); color: var(--text); border: 1px solid var(--line); padding: 25px; margin-top: 3px; }.discussion-prompt .meta { color: var(--text-muted); }.discussion-prompt h2 { font-size: 32px; line-height: 1.08; margin: 17px 0 25px; letter-spacing: -.02em; }.discussion-feed { padding-top: 37px; }.sage-avatar { background: #c3d0bc; }.gold-avatar { background: #d8bd82; }.outline-button { width: 100%; min-block-size: 44px; padding: 12px; background: transparent; border: 1px solid var(--text); border-radius: var(--radius-sm); font-weight: 700; }.outline-button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }.danger-button { width: 100%; min-block-size: 44px; padding: 12px; background: transparent; border: 1px solid var(--danger); border-radius: var(--radius-sm); color: var(--danger); font-weight: 700; }.danger-button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .bottom-nav {
   position: fixed;
   z-index: 4;
@@ -332,9 +335,9 @@ h1,h2,p { margin: 0; } h1,h2 { font-family: var(--font-serif); font-weight: 600;
 }
 
 .text-action { text-decoration: none; }
-.lesson-item, .sermon-card { color: inherit; text-decoration: none; }
-.lesson-item, .sermon-card { display: flex; }
-.sermon-card { display: block; }
+.lesson-item { color: inherit; text-decoration: none; }
+.lesson-item { display: flex; }
+
 /* Auth foundation: prepared class hooks replace the legacy tag cascade. */
 .auth-page { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding-block-start: calc(var(--space-5) + env(safe-area-inset-top, 0px)); padding-block-end: calc(var(--space-5) + env(safe-area-inset-bottom, 0px)); }
 .auth-page--welcome { display: flex; flex-direction: column; align-items: center; }
@@ -348,7 +351,7 @@ h1,h2,p { margin: 0; } h1,h2 { font-family: var(--font-serif); font-weight: 600;
 .auth-description { color: var(--text-muted); font-family: var(--font-interface), sans-serif; font-size: var(--text-body); line-height: 1.55; overflow-wrap: anywhere; }
 .auth-choices { inline-size: 100%; max-inline-size: var(--measure); min-inline-size: 0; display: grid; gap: var(--space-3); margin-block-start: var(--space-7); }
 .auth-choices .btn { inline-size: 100%; padding-block: var(--space-2); text-align: center; overflow-wrap: anywhere; }
-.primary-button:disabled, button:disabled { opacity: .55; cursor: default; }.share-input { display: flex; margin-top: 20px; border-bottom: 1px solid var(--line-strong); }.share-input input { flex: 1; border: 0; background: transparent; padding: 12px 0; outline: none; }.share-input button { border: 0; background: transparent; padding: 10px; }.insight-actions { border: 0; background: transparent; padding: 0; }
+.primary-button:disabled, button:disabled { opacity: .55; cursor: default; }.share-input { display: flex; margin-top: 20px; border-bottom: 1px solid var(--line-strong); }.share-input input { flex: 1; border: 0; background: transparent; padding: 12px 0; outline: none; }.share-input button { border: 0; background: transparent; padding: 10px; }
 
 .error-page, .loading-page { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; }.error-page > div, .loading-page > div { width: min(100%, 470px); }.error-page h1 { margin: 24px 0 18px; }.error-page p { color: var(--muted); font-size: 16px; margin-bottom: 24px; }.loading-page p { color: var(--muted); margin-top: 16px; }
 .loading-page > div { display: grid; justify-items: center; }.loading-brand { display: grid; place-items: center; width: 44px; height: 44px; border: 1.5px solid var(--accent-text); color: var(--accent-text); border-radius: 50%; font: 600 21px var(--font-serif); }.loading-phrases { display: grid; place-items: center; margin-top: 22px; }.loading-phrases p { grid-area: 1 / 1; font: 500 19px/1.45 var(--font-sans); color: var(--ink); text-align: center; opacity: 0; transition: opacity .55s ease; }.loading-phrases p.current { opacity: 1; }.loading-line { width: min(180px, 100%); height: 2px; margin: 24px auto 0; background: var(--line); border-radius: 1px; overflow: hidden; }.loading-line span { display: block; height: 100%; width: 100%; background: var(--accent); transform-origin: left; animation: loading-fill 2.2s ease-in-out infinite; }.loading-page .sr-only { margin: 0; }
@@ -389,7 +392,7 @@ h1,h2,p { margin: 0; } h1,h2 { font-family: var(--font-serif); font-weight: 600;
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-block-size: 44px; padding: 0 var(--space-4); border: 1px solid transparent; border-radius: var(--radius-sm); background: transparent; color: var(--text); font: 600 var(--text-ui)/1.25 var(--font-sans); text-decoration: none; -webkit-tap-highlight-color: transparent; transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform 150ms var(--ease-out); }
 .btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .btn:disabled, .btn[aria-disabled='true'] { opacity: .55; cursor: default; transform: none; }
-.btn:active:not(:disabled) { transform: scale(.96); }
+.btn:active:not(:disabled):not([aria-disabled='true']) { transform: scale(.96); }
 .btn--primary { background: var(--text); color: var(--bg); border-color: var(--text); }
 .btn--secondary { border-color: var(--line-strong); color: var(--text); }
 .btn--quiet { border-color: transparent; color: var(--accent-text); padding-inline: var(--space-2); }
@@ -397,7 +400,7 @@ h1,h2,p { margin: 0; } h1,h2 { font-family: var(--font-serif); font-weight: 600;
 .btn--icon { inline-size: 44px; block-size: 44px; padding: 0; border-color: transparent; }
 @media (hover: hover) {
   .btn--primary:hover { background: var(--text-muted); border-color: var(--text-muted); }
-  .btn--secondary:hover { background: var(--bg-sunken); }
+  .btn--secondary:hover:not([aria-disabled='true']) { background: var(--bg-sunken); }
   .btn--quiet:hover { background: var(--accent-soft); }
   .btn--danger:hover { background: var(--danger-soft); }
   .btn--icon:hover { background: var(--bg-sunken); }
@@ -534,8 +537,78 @@ h1,h2,p { margin: 0; } h1,h2 { font-family: var(--font-serif); font-weight: 600;
   .profile-content-grid__section:only-child { grid-column: 1 / -1; }
 }
 
+/* Lesson consumer only. Sermon's legacy reader remains untouched until Pass 3. */
+.reading-body__content { max-inline-size: var(--measure); margin-inline: auto; padding-block: var(--space-6) var(--space-7); font-family: var(--font-interface), sans-serif; }
+.reading-body__intro { display: grid; gap: var(--space-4); margin-block-end: var(--space-6); text-align: center; }
+.reading-body__band { block-size: var(--cloth-band); overflow: hidden; pointer-events: none; }
+.reading-title { margin: 0; font-family: var(--font-serif); font-weight: 600; font-style: normal; font-size: var(--text-title); line-height: 1.2; font-synthesis-weight: none; font-synthesis-style: none; text-wrap: balance; overflow-wrap: anywhere; }
+.reading-meta { margin: 0; color: var(--text-muted); font-family: var(--font-interface), sans-serif; font-weight: 450; font-size: var(--text-ui); font-style: normal; line-height: 1.45; letter-spacing: 0; overflow-wrap: anywhere; }
+.reading-body { display: grid; gap: var(--space-5); min-inline-size: 0; font-family: var(--font-interface), sans-serif; font-weight: 400; font-size: var(--text-reading); line-height: 1.65; }
+.reading-body__heading, .reading-body__subheading { margin: 0; font-family: var(--font-serif); font-weight: 600; font-style: normal; line-height: 1.3; font-synthesis-weight: none; font-synthesis-style: none; text-wrap: balance; overflow-wrap: anywhere; }
+.reading-body__heading { margin-block-start: var(--space-6); font-size: var(--text-heading); }
+.reading-body__heading:first-child { margin-block-start: 0; }
+.reading-body__subheading { margin-block-start: var(--space-3); font-size: var(--text-reading); }
+.reading-body__paragraph, .reading-body__item { margin: 0; white-space: pre-wrap; text-wrap: pretty; overflow-wrap: anywhere; }
+.reading-body__list { margin: 0; padding-inline-start: var(--space-5); }
+.reading-body__list--ordered { list-style-type: decimal; }
+.reading-body__list--unordered { list-style-type: disc; }
+.reading-body__item + .reading-body__item { margin-block-start: var(--space-2); }
+.reading-body__scripture { display: grid; gap: var(--space-3); margin: 0; min-inline-size: 0; }
+.reading-body__quote { max-inline-size: none; margin: 0; color: var(--text); font-size: var(--text-scripture); white-space: pre-wrap; text-wrap: pretty; overflow-wrap: anywhere; }
+.reading-body__citation { display: block; }
+.reading-body__note { display: grid; gap: var(--space-2); border-inline-start: var(--accent-rule) solid var(--rail); padding-block: var(--space-4); padding-inline-start: var(--space-4); }
+.reading-body__plate { display: block; inline-size: 100%; aspect-ratio: var(--sermon-cover-ratio); overflow: hidden; background: var(--bg-sunken); border-radius: var(--radius-lg); }
+.reading-body__summary { margin: 0 0 var(--space-6); font-size: var(--text-reading); line-height: 1.55; text-wrap: pretty; overflow-wrap: anywhere; }
+.reading-body__closing { margin: var(--space-6) 0 0; font-family: var(--font-interface), sans-serif; font-weight: 400; font-size: var(--text-reading); line-height: 1.65; text-wrap: pretty; overflow-wrap: anywhere; }
+.margin-note__label { margin: 0; color: var(--text-muted); font-family: var(--font-interface), sans-serif; font-weight: 600; font-size: var(--text-ui); line-height: 1.45; overflow-wrap: anywhere; }
+.margin-note__text { margin: 0; font-family: var(--font-interface), sans-serif; font-weight: 400; font-size: var(--text-reading); line-height: 1.55; white-space: pre-wrap; text-wrap: pretty; overflow-wrap: anywhere; }
+.reading-body__section { display: grid; gap: var(--space-4); min-inline-size: 0; }
+.reading-body__question { min-block-size: var(--touch-target); min-inline-size: 0; color: var(--text); font-family: var(--font-interface), sans-serif; font-size: var(--text-body); font-weight: 600; line-height: 1.55; border-block-start-color: var(--line-strong); transition: background-color var(--dur-fast) var(--ease-out); }
+.reading-body__question .review-question__text { min-inline-size: 0; overflow-wrap: anywhere; }
+.reading-body__question .review-question__mark { flex-shrink: 0; }
+.reading-body__question:focus-visible { outline: var(--focus-width) solid var(--focus-ring); outline-offset: var(--focus-offset); }
+.reading-body__question:active { background: var(--bg-sunken); }
+.reading-body__thought { display: grid; gap: var(--space-2); min-inline-size: 0; border-block-start: var(--border-hairline); padding-block-start: var(--space-4); }
+.reading-body__byline { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); }
+.reading-body__author { color: var(--text); font-family: var(--font-interface), sans-serif; font-weight: 600; font-size: var(--text-ui); line-height: 1.45; overflow-wrap: anywhere; }
+.reading-body__thought-text { margin: 0; font-family: var(--font-interface), sans-serif; font-weight: 400; font-size: var(--text-body); line-height: 1.55; white-space: pre-wrap; text-wrap: pretty; overflow-wrap: anywhere; }
+@media (hover: hover) { .reading-body__question:hover { background: var(--bg-sunken); } }
+@media (prefers-reduced-motion: reduce) { .reading-body__question { transition: none; transform: none; } }
+
+/* Sermons index — a dated note list followed by the one real prayer destination. */
+.sermons-page__main { min-inline-size: 0; padding-block-end: var(--space-7); }
+.sermons-page__main > .sermons-page__note { margin-block-start: var(--space-5); }
+.sermons-page__note { max-inline-size: var(--measure); color: var(--text-muted); font-family: var(--font-interface), sans-serif; font-size: var(--text-body); line-height: 1.55; text-wrap: pretty; overflow-wrap: anywhere; }
+.sermon-list { list-style: none; display: grid; gap: var(--space-4); margin: var(--space-5) 0 0; padding: 0; }
+.sermon-list__item { min-inline-size: 0; }
+.sermon-card { display: grid; overflow: hidden; color: var(--text); text-decoration: none; -webkit-tap-highlight-color: transparent; transition: background-color var(--dur-fast) var(--ease-out); }
+.sermon-card__art { display: block; inline-size: 100%; aspect-ratio: var(--sermon-cover-ratio); overflow: hidden; background: var(--bg-sunken); }
+.sermon-card__body { min-inline-size: 0; display: grid; gap: var(--space-2); padding: var(--space-4); }
+.sermon-card__meta { color: var(--text-muted); font-family: var(--font-interface), sans-serif; font-size: var(--text-ui); font-weight: 450; line-height: 1.45; overflow-wrap: anywhere; }
+.sermon-card__tag { color: var(--text-muted); font-family: var(--font-interface), sans-serif; font-size: var(--text-label); font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.sermon-card__title { margin: 0; font-family: var(--font-serif); font-weight: 600; font-style: normal; font-size: var(--text-heading); line-height: 1.25; font-synthesis-weight: none; font-synthesis-style: none; text-wrap: balance; overflow-wrap: anywhere; }
+.sermon-card__summary { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; color: var(--text-muted); font-family: var(--font-interface), sans-serif; font-size: var(--text-body); line-height: 1.55; overflow-wrap: anywhere; }
+.sermon-card__cue { display: inline-flex; align-items: center; justify-self: start; gap: var(--space-1); color: var(--accent-text); font-family: var(--font-interface), sans-serif; font-size: var(--text-ui); font-weight: 600; line-height: 1.45; }
+.sermon-card:focus-visible { outline: var(--focus-width) solid var(--focus-ring); outline-offset: var(--focus-offset); }
+.sermon-card:active { background-color: var(--bg-sunken); }
+@media (hover: hover) { .sermon-card:hover { background-color: var(--bg-sunken); } }
+.sermons-page__prayers { scroll-margin-block-start: var(--space-4); scroll-margin-block-end: var(--space-5); padding-block-start: var(--space-7); }
+.sermons-page__section-title { margin: 0 0 var(--space-4); font-family: var(--font-serif); font-weight: 600; font-style: normal; font-size: var(--text-heading); line-height: 1.2; font-synthesis-weight: none; font-synthesis-style: none; text-wrap: balance; overflow-wrap: anywhere; }
+.prayer-list { list-style: none; margin: 0; padding: 0; }
+.prayer-item { min-inline-size: 0; padding-block: var(--space-4); border-block-start: var(--border-hairline); }
+.prayer-item__body { min-inline-size: 0; display: grid; gap: var(--space-2); }
+.prayer-item__byline { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); margin: 0; }
+.prayer-item__author { font-family: var(--font-interface), sans-serif; font-size: var(--text-ui); font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
+.prayer-item__time { color: var(--text-muted); font-family: var(--font-interface), sans-serif; font-size: var(--text-label); line-height: 1.3; overflow-wrap: anywhere; }
+.prayer-item__text { margin: 0; font-family: var(--font-interface), sans-serif; font-size: var(--text-body); font-weight: 400; line-height: 1.55; white-space: pre-wrap; text-wrap: pretty; overflow-wrap: anywhere; }
+.prayer-item__action { justify-self: start; }
+.prayer-item__result { min-inline-size: 0; }
+.prayer-item__result:not(:empty) { margin-block-start: var(--space-3); }
+.prayer-item__status { margin: 0; color: var(--community); font-family: var(--font-interface), sans-serif; font-size: var(--text-ui); font-weight: 450; line-height: 1.45; overflow-wrap: anywhere; }
+.prayer-item__status.error { color: var(--danger); }
+
 /* Settings — quiet grouped lists within the existing Profile shell. */
-:is(.settings-page, .auth-page) { padding-inline: var(--space-5); }
+:is(.settings-page, .auth-page, .lesson-page, .sermons-page) { padding-inline: var(--space-5); }
 .settings-main { min-inline-size: 0; padding-block-end: var(--space-7); }
 .settings-back { margin-block-start: var(--space-3); }
 .settings-list { min-inline-size: 0; list-style: none; margin: var(--space-6) 0 0; padding: 0; overflow: hidden; }
@@ -604,7 +677,7 @@ h1,h2,p { margin: 0; } h1,h2 { font-family: var(--font-serif); font-weight: 600;
 .class-detail__leaders-title, .class-detail__tools-label { color: var(--text); font-family: var(--font-interface), sans-serif; font-weight: 600; font-size: var(--text-ui); line-height: 1.45; letter-spacing: 0; }
 .class-detail__leader-list { list-style: none; display: grid; gap: var(--space-2); margin: 0; padding: 0; }
 .class-detail__leader { color: var(--text); font-size: var(--text-body); font-weight: 500; line-height: 1.45; overflow-wrap: anywhere; }
-:is(.class-detail, .classes-page, .home-page, .profile-page, .settings-page, .auth-page) .card--borderless { border: var(--border-hairline); border-color: transparent; border-radius: var(--radius-lg); box-shadow: var(--shadow-1); }
+:is(.class-detail, .classes-page, .home-page, .profile-page, .settings-page, .auth-page, .sermons-page) .card--borderless { border: var(--border-hairline); border-color: transparent; border-radius: var(--radius-lg); box-shadow: var(--shadow-1); }
 @media (max-width: 767px) {
   .auth-page .auth-card { background: none; border-color: transparent; border-radius: 0; box-shadow: none; }
 }
@@ -758,7 +831,7 @@ h1,h2,p { margin: 0; } h1,h2 { font-family: var(--font-serif); font-weight: 600;
 /* Classes index — the existing 720px page-wrap, with 24px gutters at every
    width. Only the shelf bleeds; other page-wrap users keep their own gutters. */
 .classes-page { padding-inline: var(--space-5); }
-:is(.classes-page__title, .settings-page__title, .auth-title) { margin-block-start: var(--space-6); font-family: var(--font-serif); font-weight: 600; font-style: normal; font-size: var(--text-display); line-height: 1.05; letter-spacing: -.02em; font-synthesis-weight: none; font-synthesis-style: none; overflow-wrap: anywhere; }
+:is(.classes-page__title, .settings-page__title, .auth-title, .sermons-page__title) { margin-block-start: var(--space-6); font-family: var(--font-serif); font-weight: 600; font-style: normal; font-size: var(--text-display); line-height: 1.05; letter-spacing: -.02em; font-synthesis-weight: none; font-synthesis-style: none; overflow-wrap: anywhere; }
 .auth-title { line-height: 1.2; }
 .classes-section { padding-block-start: var(--space-6); }
 .classes-section + .classes-section { padding-block-start: var(--space-7); }

@@ -7,5 +7,5 @@ export default async function SermonPage({ params }: { params: Promise<{ sermonI
   const { sermonId } = await params
   const sermon = await getSermon(sermonId)
   if (!sermon) notFound()
-  return <AppShell><SermonReading sermon={sermon} /></AppShell>
+  return <AppShell><SermonReading key={sermon.id} sermon={sermon} /></AppShell>
 }
