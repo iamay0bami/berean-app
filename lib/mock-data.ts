@@ -1,6 +1,7 @@
 import { cache } from 'react'
 import type { ActiveClass, AdminClass, AdminMember, AppRole, AuthorLesson, ClassCatalogItem, ClassDetail, ClassLeader, ClassLeaderDisplay, ClassMember, ContentStatus, DiscussionData, DiscussionEntry, HomeLessonHighlights, Lesson, LessonEdit, LessonEditQuestion, LessonSummary, LessonThought, PrayerPoint, Profile, ProfileContent, ProfileInsight, ProfilePrayer, Sermon } from '@/lib/types'
 import { createClient } from '@/lib/supabase/server'
+import { formatSermonDates } from '@/lib/sermon-date'
 import { normalizeHumanText, normalizeHumanTextArray, normalizeOptionalHumanText } from '@/lib/text'
 
 type Display = { id: string; name: string; initials: string }
@@ -288,11 +289,11 @@ export async function getEligibleClassIds(): Promise<string[]> {
 }
 
 function mapSermon(row: any): Sermon {
-  const date = new Date(`${row.date}T00:00:00`)
+  const { date, detailDate } = formatSermonDates(row.date, row.detail_date)
   return {
     id: row.id,
-    date: date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
-    detailDate: normalizeHumanText(row.detail_date || date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })),
+    date,
+    detailDate: normalizeHumanText(detailDate),
     title: normalizeHumanText(row.title),
     speaker: normalizeHumanText(row.speaker),
     text: normalizeHumanText(row.text),

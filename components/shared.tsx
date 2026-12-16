@@ -7,10 +7,6 @@ export function Meta({ children }: { children: ReactNode }) {
   return <span className="meta">{children}</span>
 }
 
-export function Rule() {
-  return <div className="rule" aria-hidden="true" />
-}
-
 function Brand() {
   return (
     <span className="brand-mark">

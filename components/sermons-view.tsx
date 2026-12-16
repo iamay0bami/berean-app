@@ -46,14 +46,14 @@ export default function SermonsView({ sermons, prayers, role }: { sermons: Sermo
               return (
                 <li className="sermon-list__item" key={sermon.id}>
                   <Link className="sermon-card card card--borderless" href={`/sermons/${sermon.id}`}>
-                    <span className="sermon-card__art" aria-hidden="true"><CoverCloth seed={sermon.id} variant="plate" /></span>
-                    <span className="sermon-card__body">
+                    <div className="sermon-card__art" aria-hidden="true"><CoverCloth seed={sermon.id} variant="plate" /></div>
+                    <div className="sermon-card__body">
                       {meta && <span className="sermon-card__meta">{meta}</span>}
                       {sermon.tag.trim() && <span className="sermon-card__tag">{sermon.tag}</span>}
                       <h2 className="sermon-card__title">{sermon.title}</h2>
                       {sermon.text.trim() && <span className="sermon-card__summary">{sermon.text}</span>}
                       <span className="sermon-card__cue">Read note <ChevronRight size={18} strokeWidth={1.8} aria-hidden="true" /></span>
-                    </span>
+                    </div>
                   </Link>
                 </li>
               )
@@ -82,10 +82,10 @@ export default function SermonsView({ sermons, prayers, role }: { sermons: Sermo
                       <button
                         className="btn btn--secondary prayer-item__action"
                         type="button"
-                        disabled={pending}
+                        aria-disabled={pending || undefined}
                         aria-busy={pending || undefined}
                         aria-describedby={`prayer-${prayer.id}-text`}
-                        onClick={() => recordPrayer(prayer.id)}
+                        onClick={() => { if (!pending) recordPrayer(prayer.id) }}
                       >
                         {pending ? 'Recording…' : 'I’m praying'}
                       </button>

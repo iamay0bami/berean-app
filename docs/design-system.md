@@ -1672,6 +1672,49 @@ synthetic fixtures and the 576-signature comparison do not close the developer's
 signed-in browser, real prayer acknowledgement, RLS, native zoom or
 screen-reader gates.
 
+### 6.22 Sermon detail reader and Pass 2b fixes
+
+The sermon reader reuses the lesson reading shell: the wrapper is
+`.page-wrap.sermons-page.sermon-reading`, the sticky `ReadingHeader` carries the
+real “Back to sermons” link and the short title “Sermon note”, and the measure
+column is `.reading-body__content`. Inside `.reading-body__intro` a contained
+16:9 `.reading-body__plate` renders `CoverCloth` seeded by `sermon.id` at
+`--sermon-cover-ratio`, followed by `.reading-title` and one `.reading-meta`
+line joining detail date, speaker and tag while omitting blanks. The summary is
+a plain Hanken `.reading-body__summary` paragraph and is never routed through
+`ScriptureQuote`. Body paragraphs and the “A thought to carry” note come from
+the shared `ReadingBody`; the closing renders exactly once as a distinct final
+`.reading-body__closing` paragraph. There is no rail, thoughts, bookmarks,
+counts or recommendations, and `sermon.id` keys the presentation.
+
+New hooks are `.reading-body__plate`, `.reading-body__summary` and
+`.reading-body__closing`. The page reuses the existing `.page-wrap` 24px gutter
+and the `.sermons-page` borderless/large-title scope; no new card surface is
+introduced.
+
+**Date fix.** `sermons.date` is date-only. `formatSermonDates()`
+(`lib/sermon-date.ts`) parses it at UTC midnight and formats it with a UTC
+`Intl.DateTimeFormat`, so the stored day cannot shift with the rendering host's
+timezone. An author-supplied `detail_date` still wins, and an invalid or
+missing date becomes empty metadata instead of a render crash.
+
+**Retired after grep.** `.reading-content` and `.reading-content > h1`,
+`.reading-copy` and its `p` rules, the `.reading-deck` base and
+`.reading-deck--summary` (`.reading-deck--scripture` remains for
+`ScriptureQuote` and Home’s verse), the legacy `.margin-note` block and its `p`
+rule (`.margin-note__label`/`__text` remain inside `ReadingBody`), `.rule` with
+the now-unused `Rule` component, and `.lesson-meta`, which had no consumer.
+
+**Pass 2b.** Sermon cards use `div` for `.sermon-card__art` and
+`.sermon-card__body` so the card `h2` sits in valid HTML with no visual change.
+The prayer button keeps keyboard focus while pending: it uses `aria-disabled`
+and an early return in the click handler instead of `disabled`, with
+`aria-busy` retained. There is no prayer-specific disabled rule: the shared
+`.btn:disabled, .btn[aria-disabled='true']` rule supplies the dimmed look, and
+`.btn:active` / `.btn--secondary:hover` exclude `aria-disabled` so no press
+scale or hover response appears. The closing paragraph uses the body-paragraph
+type (Hanken 400 at `--text-reading`, 1.65 leading).
+
 ---
 
 ## 7. Imagery — generated cloth, not photographs
