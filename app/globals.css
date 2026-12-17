@@ -255,7 +255,7 @@ button { color: inherit; font: inherit; cursor: pointer; }
 .app-shell { min-height: 100vh; min-height: 100dvh; padding-bottom: calc(var(--nav-h) + var(--space-5)); }
 .app-shell--nav-hidden { padding-bottom: 0; }
 .page-wrap { max-width: 720px; margin: 0 auto; padding: 0 24px; }
-.topbar, .reading-header { height: var(--reading-header-h); display: flex; align-items: center; justify-content: space-between; }
+.topbar, .reading-header, .reading-skeleton__header { height: var(--reading-header-h); display: flex; align-items: center; justify-content: space-between; }
 .brand-mark { display: flex; align-items: center; gap: 9px; }.brand-glyph { display: grid; place-items: center; width: 27px; height: 27px; border: 1.5px solid var(--ink); border-radius: 50%; font: 600 15px var(--font-serif); }.brand-name { font: 600 18px var(--font-serif); letter-spacing: -.01em; }
 .icon-button { display: grid; place-items: center; inline-size: 44px; block-size: 44px; flex: 0 0 auto; border: 0; background: transparent; padding: 0; border-radius: 50%; color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }.icon-button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }@media (hover: hover) { .icon-button:hover { background: var(--bg-sunken); } }
 .meta { display: inline-block; color: var(--muted); font: 600 10px/1.3 var(--font-sans); letter-spacing: .11em; }
@@ -864,7 +864,7 @@ h1,h2,p { margin: 0; } h1,h2 { font-family: var(--font-serif); font-weight: 600;
 @media (prefers-reduced-transparency: reduce) { .cloth-caption--class { background: var(--glass-solid); } }
 
 /* Static route-local loading geometry. No shimmer, fake links or counts. */
-:is(.classes-skeleton, .home-skeleton, .profile-skeleton, .settings-skeleton, .auth-skeleton) .skeleton-block { display: block; background: var(--bg-sunken); border-radius: var(--radius-xs); }
+:is(.classes-skeleton, .home-skeleton, .profile-skeleton, .settings-skeleton, .auth-skeleton, .reading-skeleton, .sermons-skeleton) .skeleton-block { display: block; background: var(--bg-sunken); border-radius: var(--radius-xs); }
 .classes-skeleton__title { inline-size: 54%; block-size: var(--text-display); }
 .classes-skeleton__heading { inline-size: 46%; block-size: var(--text-heading); margin-block-end: var(--space-4); }
 .classes-skeleton__cover { inline-size: 100%; aspect-ratio: 3 / 4; }
@@ -948,4 +948,60 @@ h1,h2,p { margin: 0; } h1,h2 { font-family: var(--font-serif); font-weight: 600;
   .auth-skeleton__title .auth-skeleton__line + .auth-skeleton__line, .auth-skeleton__description .auth-skeleton__line + .auth-skeleton__line, .auth-skeleton__note .auth-skeleton__line + .auth-skeleton__line + .auth-skeleton__line { display: none; }
   :is(.auth-skeleton--join, .auth-skeleton--update) .auth-skeleton__description { block-size: calc(var(--text-body) * 1.55); }
   .auth-skeleton__note { block-size: calc(var(--text-ui) * 1.45 * 2); }
+}
+
+/* Reading and Sermons route loaders — static initial geometry; no shimmer or fake data. */
+.reading-skeleton, .reading-skeleton :where(*), .reading-skeleton :where(*)::before, .reading-skeleton :where(*)::after,
+.sermons-skeleton, .sermons-skeleton :where(*), .sermons-skeleton :where(*)::before, .sermons-skeleton :where(*)::after { animation: none; transition: none; }
+.reading-skeleton__geometry, .sermons-skeleton__geometry { min-inline-size: 0; }
+.reading-skeleton__header { background: var(--glass-solid); border-block-end: var(--glass-border); }
+.reading-skeleton .reading-skeleton__icon { inline-size: var(--touch-target); block-size: var(--touch-target); flex: 0 0 auto; border-radius: var(--radius-pill); }
+.reading-skeleton__header-title { display: flex; align-items: center; block-size: calc(var(--text-ui) * 1.45); }
+.reading-skeleton__header-title-line { inline-size: calc(var(--text-ui) * 3.095); block-size: calc(var(--text-ui) * .75); }
+.reading-skeleton--sermon-detail .reading-skeleton__header-title-line { inline-size: calc(var(--text-ui) * 5.73); }
+.reading-skeleton__title { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2); block-size: calc(var(--text-title) * 1.2); }
+.reading-skeleton__title-line { inline-size: 64%; block-size: calc(var(--text-title) * .66); flex: 0 0 auto; }
+.reading-skeleton__title-line--short { inline-size: 44%; }
+.reading-skeleton--sermon-detail .reading-skeleton__title { block-size: calc(var(--text-title) * 1.2 * 2); }
+.reading-skeleton__meta, .reading-skeleton__citation { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-1); block-size: calc(var(--text-ui) * 1.45); }
+.reading-skeleton--sermon-detail .reading-skeleton__meta { block-size: calc(var(--text-ui) * 1.45 * 2); }
+.reading-skeleton__meta-line, .reading-skeleton__citation-line { block-size: calc(var(--text-ui) * .75); }
+.reading-skeleton__meta-line { inline-size: 54%; }
+.reading-skeleton__meta-line--short { inline-size: 38%; }
+.reading-skeleton__citation-line { inline-size: 30%; }
+.reading-skeleton__quote { display: flex; align-items: center; justify-content: center; block-size: calc(var(--text-scripture) * 1.3); }
+.reading-skeleton__quote-line { inline-size: 74%; block-size: calc(var(--text-scripture) * .62); }
+.reading-skeleton__summary { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--space-2); block-size: calc(var(--text-reading) * 1.55 * 2); }
+.reading-skeleton__summary-line { inline-size: 82%; block-size: calc(var(--text-reading) * .66); }
+.reading-skeleton__summary-line--short { inline-size: 56%; }
+.reading-skeleton__lines { display: grid; gap: var(--space-3); }
+.reading-skeleton__line { inline-size: 100%; block-size: calc(var(--text-reading) * .62); }
+.reading-skeleton__line--short { inline-size: 58%; }
+.sermons-skeleton__brand { inline-size: calc(var(--text-ui) * 4.066); block-size: calc(var(--text-ui) * 1.1); }
+.sermons-skeleton .sermons-skeleton__toggle { inline-size: var(--touch-target); block-size: var(--touch-target); flex: 0 0 auto; border-radius: var(--radius-pill); }
+.sermons-skeleton .sermons-skeleton__title { inline-size: 54%; block-size: calc(var(--text-display) * 1.05); }
+.sermons-skeleton__card { display: grid; overflow: hidden; }
+.sermons-skeleton__meta { display: flex; align-items: center; block-size: calc(var(--text-ui) * 1.45); }
+.sermons-skeleton__meta-line { inline-size: 58%; block-size: calc(var(--text-ui) * .75); }
+.sermons-skeleton__tag { display: flex; align-items: center; block-size: calc(var(--text-label) * 1.3); }
+.sermons-skeleton__tag-line { inline-size: 34%; block-size: calc(var(--text-label) * .8); }
+.sermons-skeleton__card-title { display: flex; align-items: center; block-size: calc(var(--text-heading) * 1.25); }
+.sermons-skeleton__card-title-line { inline-size: 62%; block-size: calc(var(--text-heading) * .66); }
+.sermons-skeleton__summary { display: flex; flex-direction: column; justify-content: center; gap: var(--space-2); block-size: calc(var(--text-body) * 1.55 * 2); }
+.sermons-skeleton__line { inline-size: 100%; block-size: calc(var(--text-body) * .62); }
+.sermons-skeleton__line--short { inline-size: 58%; }
+.sermons-skeleton__cue { display: flex; align-items: center; block-size: calc(var(--text-ui) * 1.45); }
+.sermons-skeleton__cue-line { inline-size: 24%; block-size: calc(var(--text-ui) * .75); }
+.sermons-skeleton .sermons-skeleton__heading { inline-size: 38%; block-size: calc(var(--text-heading) * 1.2); }
+@media (min-width: 360px) {
+  .reading-skeleton--sermon-detail .reading-skeleton__title { block-size: calc(var(--text-title) * 1.2); }
+  .reading-skeleton--sermon-detail .reading-skeleton__title-line--short { display: none; }
+}
+@media (min-width: 768px) {
+  .reading-skeleton--sermon-detail .reading-skeleton__meta { block-size: calc(var(--text-ui) * 1.45); }
+  .reading-skeleton--sermon-detail .reading-skeleton__meta-line--short { display: none; }
+  .reading-skeleton__summary { block-size: calc(var(--text-reading) * 1.55); }
+  .reading-skeleton__summary-line--short { display: none; }
+  .sermons-skeleton__summary { block-size: calc(var(--text-body) * 1.55); }
+  .sermons-skeleton__line--short { display: none; }
 }
