@@ -1,5 +1,5 @@
-import BrandedLoading from '@/components/branded-loading'
+import { SermonsIndexLoading } from '@/components/reading-loading'
 
 export default function Loading() {
-  return <BrandedLoading phrases={["Turning to the reading…", "Finding this week's sermon…"]} />
+  return <SermonsIndexLoading />
 }

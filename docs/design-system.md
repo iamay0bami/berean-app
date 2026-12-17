@@ -1715,6 +1715,77 @@ and an early return in the click handler instead of `disabled`, with
 scale or hover response appears. The closing paragraph uses the body-paragraph
 type (Hanken 400 at `--text-reading`, 1.65 leading).
 
+### 6.23 Reading and Sermons static route loaders
+
+`components/reading-loading.tsx` is server-compatible and exports
+`ReadingLoading` (fixed `lesson` and `sermon-detail` variants) and
+`SermonsIndexLoading`. `app/classes/[lessonId]/loading.tsx` and
+`app/sermons/[sermonId]/loading.tsx` render the reading variants;
+`app/sermons/loading.tsx` replaces the branded loader with the index geometry.
+Each `loading.tsx` is a zero-argument Server Component that reads no params,
+cookies, authentication or content data, and none calls `AppShell` (whose
+auth reader is not a static fallback concern; the surrounding shell owns the
+bottom nav).
+
+Every loader emits exactly one visually hidden polite/atomic `role="status"`
+(`Loading lesson…`, `Loading sermon…`, `Loading sermons…`) outside one
+`aria-hidden="true"` inert geometry wrapper. The wrapper owns all geometry and
+uses empty blocks only: no words, controls, focus stops, SVG cloth, invented
+counts or dates, and no animation or transition on any element or
+pseudo-element (`animation: none; transition: none` on the wrapper and all
+descendants including `::before`/`::after`).
+
+The lesson and sermon-detail variants reuse the production reading classes so
+their footprints match the real screens: `.page-wrap lesson-page` /
+`.page-wrap sermons-page`, `.reading-skeleton__header` (the 76px reading header
+row with its 44px icon and centred title block), `.reading-body__content`
+(the 34rem column with `--space-6` / `--space-7` block padding),
+`.reading-body__intro`, the 6px `.reading-body__band` or 16:9
+`.reading-body__plate` (`--sermon-cover-ratio`), `.reading-title` and
+`.reading-meta` line wells, the lesson's `.reading-body__scripture` quote and
+citation wells, the sermon's `.reading-body__summary` well, and a
+`.reading-body` grid of short `.reading-skeleton__lines` groups. Line-bar
+heights are derived from the existing type tokens (`--text-title`,
+`--text-scripture`, `--text-reading`, `--text-ui`, `--text-body`,
+`--text-heading`, `--text-label`) so the shapes track root-font scaling.
+
+The index variant reuses `.page-wrap sermons-page`, `.topbar` with
+`.brand-mark`/`.brand-glyph` plus a text and toggle bar, the
+`.sermons-page__title` 44px block, a `.sermon-list` of `.sermon-list__item` /
+`.sermon-card.card.card--borderless` shapes (16:9 `.sermon-card__art` plate
+plus `.sermon-card__body` with meta, tag, title, two-line summary and cue
+wells), and the `.sermons-page__prayers` section with its
+`.sermons-page__section-title` heading block. There is no prayer item, prayer
+text or fake `#prayer-points` target.
+
+CSS is appended after the Auth loader block in `app/globals.css`. The existing
+`.skeleton-block` scope is widened in place to
+`:is(.classes-skeleton, .home-skeleton, .profile-skeleton, .settings-skeleton,
+.auth-skeleton, .reading-skeleton, .sermons-skeleton) .skeleton-block` at the
+same specificity and values; the `.reading-skeleton__header` selector is added
+to the existing `.topbar, .reading-header` height/alignment rule. New hooks:
+`.reading-skeleton` and the `--lesson` / `--sermon-detail` variants,
+`.reading-skeleton__geometry`, `__header`, `__icon`, `__header-title` /
+`__header-title-line`, `__title` / `__title-line` (`--short`), `__meta` /
+`__meta-line` (`--short`), `__quote` / `__quote-line`, `__citation` /
+`__citation-line`, `__summary` / `__summary-line` (`--short`), `__lines`,
+`__line` (`--short`); and `.sermons-skeleton`, `__geometry`, `__brand`,
+`__toggle`, `__title`, `__card`, `__meta` / `__meta-line`, `__tag` /
+`__tag-line`, `__card-title` / `__card-title-line`, `__summary`, `__line`
+(`--short`), `__cue` / `__cue-line`, `__heading`. No color-mix()/oklch() in
+custom properties, no bare element selectors, no filtered surface, no new
+dependency, font or image.
+
+Synthetic evidence in `.claude/evidence/reading-loaders/` (gitignored): a fresh
+576-record signature baseline from the branch tip before the edit and a
+600-record after run (576 unchanged, 24 new loader records); per-loader
+structural checks (one status outside the inert hidden geometry, `aria-busy`
+main, zero focusable/forbidden/SVG/text/motion) at 320/360/768/1024, both
+themes and normal/200% text; rectangle comparison against the real synthetic
+screens; eight labelled contact sheets (loader beside real screen, both
+themes); and JS/CSS/markup byte deltas. Live signed-in verification remains
+with the developer.
+
 ---
 
 ## 7. Imagery — generated cloth, not photographs
